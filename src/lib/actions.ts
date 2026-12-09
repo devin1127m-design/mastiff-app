@@ -363,9 +363,9 @@ export async function adoptPattern(orgId: string, vendorId: string, low: number,
 // Step 7: pull vendors and unpaid bills from QuickBooks. Owner only; read only.
 export async function pullQuickBooks(orgId: string, byName: string) {
   const supabase = await createClient();
-  const { pull } = await import("@/lib/qbo");
+  const { pull, sessionStore } = await import("@/lib/qbo");
   let msg: string;
-  try { msg = await pull(supabase, orgId, byName); }
+  try { msg = await pull(sessionStore(supabase), orgId, byName); }
   catch (e) { msg = "The pull did not finish: " + (e instanceof Error ? e.message.slice(0, 120) : "error"); }
   revalidatePath("/app"); revalidatePath("/app/vendors"); revalidatePath("/app/settings");
   redirect(`/app/settings?msg=${encodeURIComponent(msg)}`);

@@ -11,3 +11,11 @@ The older freeze list is kept at `plans/LATER-october.md`. Still open from it: t
 
 - Pixel-level masking of a full account number printed on an invoice image (the read flags it; the image is private to the office; only last four stored). Revisit when a real invoice shows one.
 - Intake by forwarded email joins the same `intakes` path once the domain exists (step 1): the attachment is the image.
+
+## 2026-12-09, after the CPA meeting
+- History import at QuickBooks connection: 12 months of paid bills into a `vendor_history` table so `memory.ts` has usual ranges on day one. Not into `requests`; the read-out would count them as checked.
+- Firm-level defaults (cap, multiple, hours) set once on the partner and inherited by new client offices.
+- One-tap decision from the hold email (signed link), so the firm's person never opens the app for a routine release.
+- Firm name and logo on client screens and the read-out PDF; "Verified by Mastiff desk" stays on the callback record.
+- Let the firm make its own calls (Watch tier): the callback form open to partner role, logged the same way.
+- Consolidated monthly invoice to the firm by client count.
